@@ -282,7 +282,7 @@ figureSlide("Terminal agents", "$ ablate --harness --model", "figures/charts/ter
 
 // 15. Process profile, then observability (one chart per slide for readability)
 figureSlide("Terminal agents", "$ trace --process-signals", "figures/charts/terminal_benchmark_profile.png",
-  "Each benchmark exposes a different weakness; agents verify near the end in only 24-37% of tasks.",
+  "Each benchmark exposes a different weakness; on 3 of 4, the agent verified near the end in only 24-37% of tasks.",
   `The same survey also ran one fixed agent, mini-SWE-agent with DeepSeek-V4 Flash, across four benchmark families and logged process signals. ` +
   `Each benchmark exposes a different weakness. SetupBench stresses environment setup. LongCLI-Bench has the lowest success at about 24 percent and the hardest long-horizon demands. ` +
   `BashArena shows the most state-tracking errors and the most governance-relevant commands. ` +

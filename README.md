@@ -49,6 +49,7 @@
 | 📊 | **Slide deck** (27 slides, full speaker notes) | [SlideShare][slideshare] · [`slides/harness_short_story.pptx`](slides/harness_short_story.pptx) · [`slides/harness_short_story.pdf`](slides/harness_short_story.pdf) |
 | 🎥 | **Video presentation** (~17 min) | [YouTube][youtube] · recording guide and file: [`video/`](video/) |
 | 🗣️ | **Word-for-word talk script** with timings | [`video/presentation_script.md`](video/presentation_script.md) |
+| 🎬 | **Recording guide**: what to show, do and say on every slide | [`video/RECORDING_GUIDE.md`](video/RECORDING_GUIDE.md) · teleprompter page: `video/recording_guide.html` |
 | 📈 | **Data and plotting code** for every chart | [`data/`](data/) · [`scripts/`](scripts/) |
 | ✅ | **Rubric checklist** | [`RUBRIC_CHECKLIST.md`](RUBRIC_CHECKLIST.md) |
 
@@ -197,7 +198,10 @@ agent-harness-engineering-survey/
 │   └── speaker_notes.json        ← narration, one entry per slide
 ├── video/
 │   ├── README.md                 ← how to record, compress and upload the talk
-│   └── presentation_script.md    ← word-for-word, timed script (~17 min)
+│   ├── presentation_script.md    ← word-for-word, timed script (~17 min)
+│   ├── RECORDING_GUIDE.md        ← shot list: what to show, do and say per slide
+│   ├── recording_guide.html      ← same, as a teleprompter page (open in a browser)
+│   └── shot_list.json            ← on-screen cues used to build the guide
 ├── figures/
 │   ├── charts/                   ← 11 data charts
 │   └── diagrams/                 ← 9 explanatory diagrams
@@ -208,6 +212,7 @@ agent-harness-engineering-survey/
     ├── update_links.py           ← fills Medium / SlideShare / YouTube links everywhere
     ├── build_medium_html.py      ← rebuilds the paste-ready Medium HTML
     ├── export_script.py          ← regenerates the timed talk script from the deck
+    ├── build_recording_guide.py  ← rebuilds the recording guide and slide thumbnails
     └── compress_video.sh         ← shrinks the recording below GitHub's 100 MB limit
 ```
 

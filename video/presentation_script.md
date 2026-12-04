@@ -18,7 +18,7 @@ Word-for-word narration taken from the speaker notes in `slides/harness_short_st
 | 12 | 7:09 | 39 s | `$ browse --with-harness` The web shows the biggest lifts, but systems differ in more than the harness: read as uppe |
 | 13 | 7:48 | 33 s | `$ ssh terminal-agents-survey` A terminal agent is defined by its execution substrate, not its interface. |
 | 14 | 8:21 | 44 s | `$ ablate --harness --model` Model tier changed results by at most 2.5 pts (not significant). Harness changed them by u |
-| 15 | 9:04 | 32 s | `$ trace --process-signals` Each benchmark exposes a different weakness; agents verify near the end in only 24-37% of  |
+| 15 | 9:04 | 32 s | `$ trace --process-signals` Each benchmark exposes a different weakness; on 3 of 4, the agent verified near the end in |
 | 16 | 9:36 | 39 s | `$ coverage --competences` Only one benchmark family explicitly scores governance: most reward the answer, not safe b |
 | 17 | 10:15 | 38 s | `$ agent --rewrite-self` Keep noisy updates in the scaffold; consolidate into weights only once they are stable. |
 | 18 | 10:53 | 39 s | `$ diff harness@v0 harness@vN` A frozen model with a self-edited harness went from 20% to 50% on SWE-bench. |

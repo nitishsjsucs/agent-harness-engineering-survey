@@ -3,13 +3,13 @@
 **YouTube:** <!--YOUTUBE-->link added after upload<!--/YOUTUBE-->
 **File in this repo:** `video/short_story_presentation.mp4` (added after recording)
 
-The talk walks through the 27 slides in [`../slides/harness_short_story.pptx`](../slides/harness_short_story.pptx). The word-for-word narration, with a start time for every slide, is in [`presentation_script.md`](presentation_script.md). The same text is in each slide's speaker notes.
+The talk walks through the 27 slides in [`../slides/harness_short_story.pptx`](../slides/harness_short_story.pptx). **Start with [`RECORDING_GUIDE.md`](RECORDING_GUIDE.md)**: for every slide it shows a thumbnail, what is on screen, where to point, and the words to say. After cloning, open `recording_guide.html` in a browser for a teleprompter view (arrow keys move between slides, T toggles large text). The word-for-word narration, with a start time for every slide, is in [`presentation_script.md`](presentation_script.md). The same text is in each slide's speaker notes.
 
 | | |
 |---|---|
 | Slides | 27 |
-| Narration | about 2,100 words |
-| Expected length | about 16 min at 150 wpm, 17.5 min at 135 wpm |
+| Narration | about 2,150 words |
+| Expected length | about 16 min at 150 wpm, 17¾ min at 135 wpm (plus an optional 40-second repo tour) |
 | Target | at least 15:00 (YouTube requirement), so keep a relaxed pace |
 
 ## Recording (pick one)

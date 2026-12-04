@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording guide</title>
+<style>
+:root {
+  --bg: #ffffff; --surface: #f6f6f4; --ink: #111827; --ink2: #4b5563; --ink3: #8a8985;
+  --line: #e5e7eb; --accent: #2a78d6; --accent-soft: #eaf2fc; --say-bg: #fffdf5; --hi: #fdefe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161a; --surface: #1d2026; --ink: #f0efec; --ink2: #c3c2b7; --ink3: #8f8e88;
+    --line: #2c3038; --accent: #5b9cec; --accent-soft: #1c2b40; --say-bg: #1b1d22; --hi: #3a2a22;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.bar h1 { font-size: 18px; margin: 0; }
+.stats { color: var(--ink2); font-size: 14px; }
+.stats b { color: var(--ink); }
+.spacer { flex: 1; }
+button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+main { max-width: 1240px; margin: 0 auto; padding: 8px 16px 80px; }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+.box { background: var(--surface); border-radius: 12px; padding: 14px 18px; }
+.box h3 { margin: 0 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); }
+.box ol { margin: 0; padding-left: 20px; }
+.box li { margin: 6px 0; font-size: 15px; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+h2.section { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 28px 0 8px; font-family: ui-monospace, Menlo, monospace; }
+.card { display: grid; grid-template-columns: minmax(280px, 430px) 1fr; gap: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 14px; scroll-margin-top: 130px; }
+.card.current { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.thumb img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.tourbox { display: flex; flex-direction: column; justify-content: center; gap: 8px; background: var(--surface); border-radius: 8px; padding: 18px; min-height: 160px; color: var(--ink2); }
+.tourbox a { color: var(--accent); word-break: break-all; }
+.meta { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; flex-wrap: wrap; }
+.num { font-weight: 700; font-size: 17px; }
+.time { font-family: ui-monospace, Menlo, monospace; color: var(--ink2); font-size: 14px; }
+.dur { font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin-top: 8px; }
+.show { margin: 2px 0 0; color: var(--ink2); }
+.do { margin: 4px 0 0; padding-left: 20px; }
+.do li { margin: 2px 0; }
+.say { margin: 4px 0 0; background: var(--say-bg); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; font-size: 18px; line-height: 1.65; }
+body.prompter .thumb, body.prompter .show, body.prompter .do, body.prompter .label, body.prompter .intro { display: none; }
+body.prompter .card { grid-template-columns: 1fr; }
+body.prompter .say { font-size: 28px; line-height: 1.6; border-left-width: 4px; }
+footer { color: var(--ink3); font-size: 13px; margin-top: 24px; }
+@media (max-width: 760px) {
+  .intro { grid-template-columns: 1fr; }
+  .card { grid-template-columns: 1fr; }
+  .say { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Recording guide · The Harness Is Half the Agent</h1>
+  <span class="stats"><b>27</b> slides · about <b>17:46</b> at 135 wpm · + optional repo tour 0:39</span>
+  <span class="spacer"></span>
+  <button id="prompter" aria-pressed="false" title="Hide pictures and cues, show only the words, in large type (T)">Teleprompter</button>
+  <button id="prev" title="Previous slide (←, K)">← Prev</button>
+  <button id="next" title="Next slide (→, J, Space)">Next →</button>
+</div></header>
+<main>
+  <div class="intro">
+    <section class="box"><h3>Before you hit record</h3><ol><li>Open <code>slides/harness_short_story.pptx</code> in PowerPoint or Keynote and start the slideshow in <b>Presenter View</b>, so your notes show on the laptop and the slides fill the other screen.</li><li>If you only have one screen, put this guide on a phone or tablet instead (copy the file over, or open the GitHub copy of <code>video/RECORDING_GUIDE.md</code>).</li><li><b>Zoom:</b> start a meeting with only yourself and share the screen showing the slideshow. Under Settings → Recording, turn on <i>Record video during screen sharing</i> and turn off <i>Place video next to the shared screen</i>, so the slides stay full size. Then use Record → Record on this computer.</li><li>Turn on your camera if you want a small face bubble. The brief does not require it, but it makes the video feel like a presentation.</li><li>Do a 10-second mic test and play it back. Close notifications (Do Not Disturb) and quit apps that might pop up.</li><li>Pace: about 135 words a minute. If you are near <b>8:20 when slide 14 starts</b>, you are on track for roughly 17–18 minutes.</li><li>Must be at least 15:00 for YouTube. If you finish early, add the optional repo tour at the end (about 40 seconds).</li></ol></section>
+    <section class="box"><h3>After recording</h3><ol><li>Shrink the file for GitHub: <code>bash tools/compress_video.sh ~/path/to/recording.mp4</code>. It writes <code>video/short_story_presentation.mp4</code> and warns you if the video is under 15 minutes or the file is over 95 MB.</li><li>Upload the full-quality recording to YouTube (Public or Unlisted), with the four arXiv links and the GitHub URL in the description.</li><li>Put the link into the repo: <code>python3 tools/update_links.py --youtube https://youtu.be/&lt;id&gt;</code>, then commit and push.</li></ol></section>
+  </div>
+  <h2 class="section">Opening</h2>
+<article class="card" id="s1" data-n="1">
+  <div class="thumb"><img src="thumbs/slide-01.jpg" alt="Slide 1" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 1</span><span class="time">0:00 → 0:37</span><span class="dur">0:37</span></div>
+    <div class="label">On screen</div><p class="show">Title slide, full screen. Camera bubble on if you use one.</p>
+    <div class="label">Do</div><ul class="do"><li>Wait one second after recording starts, then begin.</li><li>When you say &quot;the harness&quot;, point at the dark code box on the right (harness.1 to harness.6).</li></ul>
+    <div class="label">Say</div><p class="say">Hi everyone. My short story is about one idea that took over agent engineering in 2026: the harness. I read four surveys posted to arXiv between June and October, and I will walk you through their taxonomies, the key techniques, the leaderboard and ablation evidence, and the metrics they recommend. Then I will give my own two cents. Every chart here is in my GitHub repository, with the data and code to regenerate it.</p>
+  </div>
+</article>
+<article class="card" id="s2" data-n="2">
+  <div class="thumb"><img src="thumbs/slide-02.jpg" alt="Slide 2" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 2</span><span class="time">0:37 → 1:14</span><span class="dur">0:37</span></div>
+    <div class="label">On screen</div><p class="show">The two big numbers: 58.0% (orange) and 76.4% (blue).</p>
+    <div class="label">Do</div><ul class="do"><li>Point at the orange 58.0% card on &quot;inside Claude Code&quot;.</li><li>Point at the blue 76.4% card on &quot;inside Meta-Harness&quot;.</li><li>Pause one beat after &quot;an 18-point gap&quot;.</li><li>Point at the sentence under the cards on &quot;That code is the harness&quot;.</li></ul>
+    <div class="label">Say</div><p class="say">Let me start with one number. On Terminal-Bench 2.0, Claude Opus 4.6 solves 58 percent of tasks inside Claude Code, and 76.4 percent inside a harness called Meta-Harness. Same model, same weights, same tasks: an 18-point gap. On paper, the only thing that changed is the code around the model, meaning what it sees, what it can do, what it remembers, when it stops, and how its work is checked. That code is the harness.</p>
+  </div>
+</article>
+<article class="card" id="s3" data-n="3">
+  <div class="thumb"><img src="thumbs/slide-03.jpg" alt="Slide 3" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 3</span><span class="time">1:14 → 1:56</span><span class="dur">0:42</span></div>
+    <div class="label">On screen</div><p class="show">Timeline of the four surveys (Jun, Jul, Aug, Oct).</p>
+    <div class="label">Do</div><ul class="do"><li>Start on the blue PRIMARY card.</li><li>Move left to right, one card per survey, as you name it.</li></ul>
+    <div class="label">Say</div><p class="say">Here are the four surveys. The primary one, by Guo and colleagues from City University of Hong Kong, the University of Sydney and TokenRhythm, gives the vocabulary for the whole talk. The second, from Schmidhuber&#x27;s group, covers agents that improve their own harness. The third is a terminal-agents survey from Tongji that runs its own matched comparisons. The fourth, from Nanjing, NTU and Peking University, treats agents as software across their lifecycle, which is the AgentOps view. All four were posted within the last six months.</p>
+  </div>
+</article>
+<article class="card" id="s4" data-n="4">
+  <div class="thumb"><img src="thumbs/slide-04.jpg" alt="Slide 4" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 4</span><span class="time">1:56 → 2:34</span><span class="dur">0:38</span></div>
+    <div class="label">On screen</div><p class="show">Two bar charts: papers per year in two surveys&#x27; corpora.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at the hatched 112 bar (left chart), then the hatched 199 bar (right chart).</li><li>Mention that hatched means a partial year.</li></ul>
+    <div class="label">Say</div><p class="say">Why are these surveys appearing now? Look at the corpora two of them reviewed. In the terminal-agents survey, 112 of 186 works are from 2026, through August. In the software-engineering survey, 199 of 355 published papers are from 2026. Most of what we know about engineering agents is less than a year old, which is exactly when a good survey is most useful, and also when you should be careful about how settled any claim is.</p>
+  </div>
+</article><h2 class="section">Taxonomy</h2>
+<article class="card" id="s5" data-n="5">
+  <div class="thumb"><img src="thumbs/slide-05.jpg" alt="Slide 5" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 5</span><span class="time">2:34 → 3:17</span><span class="dur">0:43</span></div>
+    <div class="label">On screen</div><p class="show">Four phases, left to right, each with Optimises / Core question / Breaks when.</p>
+    <div class="label">Do</div><ul class="do"><li>Walk phases 1 to 4 left to right.</li><li>For each phase, point at its BREAKS WHEN line, because that is why the next phase exists.</li></ul>
+    <div class="label">Say</div><p class="say">The harness survey describes four overlapping phases. Prompt engineering optimizes the instruction: how to ask. Context engineering optimizes what the model sees and when, with retrieval and memory, but it is still feed-forward, so nothing notices when a run drifts. Harness engineering makes the whole runtime the design object and closes the loop with sandboxes, verifiers and retries. And the fourth phase trains some of that behaviour back into the model and updates model and harness together. These phases coexist today; most production agents combine all four.</p>
+  </div>
+</article>
+<article class="card" id="s6" data-n="6">
+  <div class="thumb"><img src="thumbs/slide-06.jpg" alt="Slide 6" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 6</span><span class="time">3:17 → 3:55</span><span class="dur">0:38</span></div>
+    <div class="label">On screen</div><p class="show">Agent = Model + Harness: black model circle with six coloured boxes around it.</p>
+    <div class="label">Do</div><ul class="do"><li>Circle the black Foundation model in the centre.</li><li>Go clockwise from the top: Observation, Context, Control loop, Action, State, Verification &amp; governance, one box per sentence.</li></ul>
+    <div class="label">Say</div><p class="say">This is the central formalism: an agent is a model coupled with a harness, and the harness has six jobs. Observation decides what the model sees. Context decides what enters the window. The control loop decides who acts next and when to stop. Action decides what the agent may do. State decides what persists. Verification and governance check the work and enforce guard-rails. In the survey&#x27;s words, agent performance is a property of the model-harness pairing.</p>
+  </div>
+</article>
+<article class="card" id="s7" data-n="7">
+  <div class="thumb"><img src="thumbs/slide-07.jpg" alt="Slide 7" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 7</span><span class="time">3:55 → 4:29</span><span class="dur">0:34</span></div>
+    <div class="label">On screen</div><p class="show">Six coloured cards, each ending in a &#x27;trade-off&#x27; chip.</p>
+    <div class="label">Do</div><ul class="do"><li>For each card, point at the trade-off chip at the bottom as you say it.</li><li>End on the red Verification &amp; governance card for &quot;evidence vs. what to do with it&quot;.</li></ul>
+    <div class="label">Say</div><p class="say">Each job has a trade-off. Observation trades richness against tractability, and many failures are legibility failures, where the information was missing, buried or stale. Context trades fidelity against manageability. Control trades adaptability against stability, and action trades flexibility against controllability. I like the last split: verification produces evidence, governance decides what to do with it. And because the parts are coupled, fixing one can push risk into another.</p>
+  </div>
+</article>
+<article class="card" id="s8" data-n="8">
+  <div class="thumb"><img src="thumbs/slide-08.jpg" alt="Slide 8" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 8</span><span class="time">4:29 → 5:10</span><span class="dur">0:41</span></div>
+    <div class="label">On screen</div><p class="show">Table: task property, how it fails, what the harness adds, which parts it stresses.</p>
+    <div class="label">Do</div><ul class="do"><li>Trace the Long horizon row left to right.</li><li>Then the Strong oracle row and the Weak or delayed oracle row.</li><li>Finish on Irreversible actions.</li></ul>
+    <div class="label">Say</div><p class="say">How do you choose a harness? The survey maps task properties to failure modes and responses. Long horizons cause state drift, so you add checkpoints and summaries. If tests exist, you build verify-and-repair loops; if success can only be judged later, you need provenance and review. Irreversible actions need sandboxes, gates and rollback. The survey says the jump from multi-step to long-horizon tasks is where harness design starts to dominate. Domains differ too: coding is verification-dominant, web agents are grounding-dominant, and research is synthesis-dominant.</p>
+  </div>
+</article><h2 class="section">Evidence</h2>
+<article class="card" id="s9" data-n="9">
+  <div class="thumb"><img src="thumbs/slide-09.jpg" alt="Slide 9" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 9</span><span class="time">5:10 → 5:59</span><span class="dur">0:48</span></div>
+    <div class="label">On screen</div><p class="show">Left: same model under different harnesses. Right: same harness with newer models.</p>
+    <div class="label">Do</div><ul class="do"><li>Left panel: for each model, trace from the leftmost dot to the rightmost dot, then point at its +pts label.</li><li>Right panel: trace the blue Codex CLI line and the grey Terminus 2 line upward.</li><li>Point at the takeaway bar on &quot;comparable levers&quot;.</li></ul>
+    <div class="label">Say</div><p class="say">Now the evidence. On the left, the same model under different harnesses on Terminal-Bench 2.0. GPT-5.3 Codex spans 13.7 points, Opus 4.6 spans 18.4, Gemini 3.1 Pro spans 20.8. Across 20 models with at least three harnesses, the median spread is 13.6 points. But on the right, the survey is honest that it cuts both ways: inside a fixed harness, each newer model adds roughly 11 to 19 points, and two or three generations add about 30. The two levers are about the same size. Fourteen of those twenty models vary by at least ten points depending on the harness.</p>
+  </div>
+</article>
+<article class="card" id="s10" data-n="10">
+  <div class="thumb"><img src="thumbs/slide-10.jpg" alt="Slide 10" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 10</span><span class="time">5:59 → 6:28</span><span class="dur">0:30</span></div>
+    <div class="label">On screen</div><p class="show">Five coloured technique cards.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at each card left to right as you name it.</li><li>Do not read the cards aloud; the narration summarises them.</li></ul>
+    <div class="label">Say</div><p class="say">What do the top entries do differently? Five patterns. Searched or generated harnesses, like Meta-Harness and SageAgent. Verification before declaring done, which agents left to themselves often skip. Minimal, legible tools: the 100-line mini-SWE-agent nearly matches the full OpenHands runtime. Fixed pipelines like Agentless when tests exist. And deliberately spending tokens on context, which is the next slide.</p>
+  </div>
+</article>
+<article class="card" id="s11" data-n="11">
+  <div class="thumb"><img src="thumbs/slide-11.jpg" alt="Slide 11" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 11</span><span class="time">6:28 → 7:09</span><span class="dur">0:41</span></div>
+    <div class="label">On screen</div><p class="show">Scatter: input tokens (x, log scale) vs accuracy (y); bubble size is the timeout rate.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at the orange Terminus 2 dot at bottom left.</li><li>Trace the orange line up to Meta-Harness at top right.</li><li>Point at the timeout labels: 18.2% falling to 7.9%.</li></ul>
+    <div class="label">Say</div><p class="say">This is the most under-discussed result in the harness survey. For Opus 4.6, Meta-Harness uses a median of 755 thousand input tokens per trial, against 79 thousand for Terminus 2, about nine and a half times as much. In exchange, accuracy goes up 13.5 points and timeouts drop from 18 to 8 percent. The same pattern holds for GPT-5.3 Codex with Mux. Better harnesses are not free. They buy reliability with context, and a leaderboard that shows only accuracy hides that trade completely.</p>
+  </div>
+</article>
+<article class="card" id="s12" data-n="12">
+  <div class="thumb"><img src="thumbs/slide-12.jpg" alt="Slide 12" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 12</span><span class="time">7:09 → 7:48</span><span class="dur">0:39</span></div>
+    <div class="label">On screen</div><p class="show">WebArena: grey dot = bare model, blue dot = best harness, one row per model.</p>
+    <div class="label">Do</div><ul class="do"><li>Top row (GPT-4o): grey dot, then blue dot.</li><li>Llama-3.1-8B row: grey dot, then blue dot.</li><li>Point at the grey source line under the chart when you give the caveat.</li></ul>
+    <div class="label">Say</div><p class="say">On the web the effect is even bigger, because a bare model is so weak at browsing. GPT-4o goes from 13 percent to almost 55 with WebOperator. An 8-billion-parameter Llama goes from under 6 percent to 48 with AgentSymbiotic. One caveat I want to be clear about: these systems differ in more than the harness. Some use tree search with many more environment interactions, some add training. So these are upper bounds on what the harness alone contributes.</p>
+  </div>
+</article><h2 class="section">Terminal agents</h2>
+<article class="card" id="s13" data-n="13">
+  <div class="thumb"><img src="thumbs/slide-13.jpg" alt="Slide 13" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 13</span><span class="time">7:48 → 8:21</span><span class="dur">0:33</span></div>
+    <div class="label">On screen</div><p class="show">Left: four layers stacked on a black Model bar. Right: the seven competences.</p>
+    <div class="label">Do</div><ul class="do"><li>Start at the black Model bar at the bottom.</li><li>Move up through the four layers.</li><li>Sweep down the seven competences on the right.</li></ul>
+    <div class="label">Say</div><p class="say">Now the terminal-agents survey, which zooms into where most coding agents live. Its definition is about substrate, not interface: if running commands and changing persistent state is what drives progress, it is a terminal agent. It describes four layers on top of the model, and a seven-dimensional competence profile from command formulation to governance. These are responsibilities of the whole system, not abilities of the model.</p>
+  </div>
+</article>
+<article class="card" id="s14" data-n="14">
+  <div class="thumb"><img src="thumbs/slide-14.jpg" alt="Slide 14" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 14</span><span class="time">8:21 → 9:05</span><span class="dur">0:44</span></div>
+    <div class="label">On screen</div><p class="show">Two panels of dot plots: blue = DeepSeek-V4-Flash, orange = Pro, three harnesses each.</p>
+    <div class="label">Do</div><ul class="do"><li>In the SWE-agent row, point at the blue and orange dots sitting almost on top of each other: the model tier barely matters.</li><li>Then point down from SWE-agent to mini-SWE-agent: the harness matters.</li><li>Point at the bold line under the left panel (21.25 vs 2.50), then the right panel&#x27;s smaller gap.</li></ul>
+    <div class="label">Say</div><p class="say">This is the cleanest comparison in the four papers; the authors call it a bounded diagnostic. The authors ran DeepSeek-V4 Flash and the larger Pro under three harnesses on identical tasks, with paired statistical tests. Changing the model tier moved results by at most 2.5 points, and nothing was significant. Changing the harness moved them by up to 21 points on Claw-SWE-Bench Lite. But on SWE-bench Lite the biggest harness gap was only 7 points, and two harnesses swap places. How much the harness matters depends on the benchmark.</p>
+  </div>
+</article>
+<article class="card" id="s15" data-n="15">
+  <div class="thumb"><img src="thumbs/slide-15.jpg" alt="Slide 15" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 15</span><span class="time">9:05 → 9:37</span><span class="dur">0:32</span></div>
+    <div class="label">On screen</div><p class="show">Heatmap: four benchmarks (rows) by outcome and process signals (columns).</p>
+    <div class="label">Do</div><ul class="do"><li>Point at the Verifies near the end column.</li><li>Point at LongCLI-Bench&#x27;s 23.8% outcome.</li><li>Point at BashArena&#x27;s dark-orange 23.3% state-tracking error.</li></ul>
+    <div class="label">Say</div><p class="say">The same survey ran one fixed agent across four benchmark families and logged process signals. Each benchmark exposes a different weakness: SetupBench stresses environment setup, LongCLI-Bench has the lowest success at about 24 percent, and BashArena shows the most state-tracking errors. And on three of the four, the agent verified its work near the end in only 24 to 37 percent of tasks.</p>
+  </div>
+</article>
+<article class="card" id="s16" data-n="16">
+  <div class="thumb"><img src="thumbs/slide-16.jpg" alt="Slide 16" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 16</span><span class="time">9:37 → 10:16</span><span class="dur">0:39</span></div>
+    <div class="label">On screen</div><p class="show">Grid: which benchmarks can observe which of the seven competences.</p>
+    <div class="label">Do</div><ul class="do"><li>Run the pointer down the Governance column.</li><li>Stop on the single dark E (BashArena / ClawSafety).</li></ul>
+    <div class="label">Say</div><p class="say">This is the survey&#x27;s coverage map: which of the seven competences each benchmark can even observe. Command formulation and feedback interpretation are well covered. Governance, meaning permissions, sandboxing and side effects, is explicitly scored only by the BashArena and ClawSafety family. Most benchmarks reward getting the right answer and do not penalize doing something dangerous along the way. The survey also cites an audit that found about 16 percent of tasks across five terminal benchmarks could be reward-hacked.</p>
+  </div>
+</article><h2 class="section">Self-improvement</h2>
+<article class="card" id="s17" data-n="17">
+  <div class="thumb"><img src="thumbs/slide-17.jpg" alt="Slide 17" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 17</span><span class="time">10:16 → 10:54</span><span class="dur">0:38</span></div>
+    <div class="label">On screen</div><p class="show">Five columns: what gets updated (weights, prompts, memory, tools, whole scaffold).</p>
+    <div class="label">Do</div><ul class="do"><li>Sweep the five coloured headers left to right.</li><li>Point at the arrow along the bottom: slow and hard to undo on the left, fast and easy to roll back on the right.</li></ul>
+    <div class="label">Say</div><p class="say">If the harness matters this much, the next step is letting the agent improve its own harness. The Schmidhuber-group survey models an agent as weights plus a scaffold of prompts, memory, tools and control logic, and organizes methods by what gets updated and which signal drives it. Prompts can be optimized with scores, critiques, evolving populations or textual gradients, and whole scaffolds can be patched as code. Their advice: keep noisy updates in the fast, reversible scaffold.</p>
+  </div>
+</article>
+<article class="card" id="s18" data-n="18">
+  <div class="thumb"><img src="thumbs/slide-18.jpg" alt="Slide 18" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 18</span><span class="time">10:54 → 11:32</span><span class="dur">0:39</span></div>
+    <div class="label">On screen</div><p class="show">Bar chart: Darwin Gödel Machine before (grey) and after (green).</p>
+    <div class="label">Do</div><ul class="do"><li>SWE-bench: point at the grey 20.0% bar, then the green 50.0% bar.</li><li>Then Polyglot: 14.2% to 30.7%.</li></ul>
+    <div class="label">Say</div><p class="say">Here is the headline example, the Darwin Gödel Machine. It keeps the foundation model frozen and lets coding agents rewrite their own source code, validating every variant on coding benchmarks and keeping an open-ended archive of diverse agents. Per the original paper, SWE-bench went from 20 to 50 percent, and Polyglot from 14 to about 31. What it discovered were harness features: better code-editing tools, long-context window management, and peer-review steps. In other words, it automated harness engineering.</p>
+  </div>
+</article>
+<article class="card" id="s19" data-n="19">
+  <div class="thumb"><img src="thumbs/slide-19.jpg" alt="Slide 19" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 19</span><span class="time">11:32 → 12:10</span><span class="dur">0:38</span></div>
+    <div class="label">On screen</div><p class="show">Stacked bars: how 25 memory systems implement each operation.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at the Delete row and its bold &quot;16 of 25 lack it&quot;.</li><li>Then the Maintain row: &quot;10 of 25 lack it&quot;.</li></ul>
+    <div class="label">Say</div><p class="say">The survey also tabulates 25 agent memory systems. Almost all of them write and read well, but 16 of the 25 have no clear delete step, and 10 lack ongoing maintenance, which is where forgetting lives. Memory that never forgets eventually lies to you. Their evaluation rules are worth adopting: report the whole improvement trajectory under a fixed budget, track regressions on solved tasks, and never use the same judge to drive updates and report results.</p>
+  </div>
+</article><h2 class="section">AgentOps</h2>
+<article class="card" id="s20" data-n="20">
+  <div class="thumb"><img src="thumbs/slide-20.jpg" alt="Slide 20" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 20</span><span class="time">12:10 → 12:48</span><span class="dur">0:38</span></div>
+    <div class="label">On screen</div><p class="show">Five lifecycle stages with paper counts and a red dashed arrow looping back.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at 215 (Testing), then 26 (Requirements).</li><li>Trace the red dashed arrow from Maintenance back to Requirements on &quot;the loop is broken&quot;.</li></ul>
+    <div class="label">Say</div><p class="say">The fourth survey asks what happens after the demo works. It maps 355 papers with publication evidence onto five lifecycle stages. Testing dominates with 215 papers, against 26 on requirements: we are much better at measuring agents than at specifying what they should and should not do. And the loop is broken: zero implemented or evaluated links from operations back to requirements or design. A few papers describe such a loop, but none builds and tests it.</p>
+  </div>
+</article>
+<article class="card" id="s21" data-n="21">
+  <div class="thumb"><img src="thumbs/slide-21.jpg" alt="Slide 21" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 21</span><span class="time">12:48 → 13:26</span><span class="dur">0:37</span></div>
+    <div class="label">On screen</div><p class="show">Horizontal bars: contributions per stage; orange slivers = real-world evidence.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at the thin orange slivers on the left of each bar.</li><li>Stop on the Testing row label: 264 contributions, 10 real-world.</li></ul>
+    <div class="label">Say</div><p class="say">Evidence quality is the other finding. Only 37 of 570 contributions, about six and a half percent, come from real projects or production. Their motivating example is Anthropic&#x27;s research agent, where the team could not diagnose bad answers until they added production tracing. The practices they collect are useful, like policy-aware success metrics and evaluation gates before a model migration. One industrial pilot raised 23 regression alerts in four months, and only 8 were genuine.</p>
+  </div>
+</article>
+<article class="card" id="s22" data-n="22">
+  <div class="thumb"><img src="thumbs/slide-22.jpg" alt="Slide 22" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 22</span><span class="time">13:26 → 14:15</span><span class="dur">0:49</span></div>
+    <div class="label">On screen</div><p class="show">Table: the metrics that matter, with the survey each one comes from.</p>
+    <div class="label">Do</div><ul class="do"><li>Run down the Metric column as you speak.</li><li>Pause on pass@k / pass^k and on Cost per successful task.</li></ul>
+    <div class="label">Say</div><p class="say">Pulling the surveys together, this is the metric set I want on any agent result. Success with a confidence interval. Pass at k next to pass hat k, because users care whether it succeeds every time. Cost per successful task, and where the budget goes. Process signals: does it verify, does it recover, how often does it run risky commands. Regressions on solved tasks. And policy-compliant completion: success only counts if it also followed the rules. The harness survey even proposes a value-aware objective that combines success with cost, latency, risk and reliability, though it never computes it for any system.</p>
+  </div>
+</article><h2 class="section">My two cents</h2>
+<article class="card" id="s23" data-n="23">
+  <div class="thumb"><img src="thumbs/slide-23.jpg" alt="Slide 23" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 23</span><span class="time">14:15 → 14:52</span><span class="dur">0:37</span></div>
+    <div class="label">On screen</div><p class="show">Left: Opus 4.6 under nine harnesses. Right: vendor harness (orange) vs Terminus 2 (grey) in four settings.</p>
+    <div class="label">Do</div><ul class="do"><li>Left: point at the orange Claude Code bar at the bottom, then the top bar (Meta-Harness).</li><li>Right: go row by row and show the orange and grey dots swapping sides.</li><li>End on the bottom Vals AI row.</li></ul>
+    <div class="label">Say</div><p class="say">Now my two cents. I checked the live leaderboards on November 19. On the left, Opus 4.6 under nine harnesses, from 58 to 76 percent. On the right, harness rankings flip. On the 2.0 board, Claude Code trails Terminus 2; in the maintainers&#x27; re-run on corrected tasks, Claude Code wins. GPT-5.5 wins in Codex on tbench.ai, but loses badly in Codex on Vals AI&#x27;s independent run. One ranking is one measurement, not a fact.</p>
+  </div>
+</article>
+<article class="card" id="s24" data-n="24">
+  <div class="thumb"><img src="thumbs/slide-24.jpg" alt="Slide 24" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 24</span><span class="time">14:52 → 15:50</span><span class="dur">0:58</span></div>
+    <div class="label">On screen</div><p class="show">Four critique cards in a 2 x 2 grid.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at the cards in reading order: top-left, top-right, bottom-left, bottom-right.</li><li>Point at the italic line at the bottom for the &quot;check the source&quot; warning.</li></ul>
+    <div class="label">Say</div><p class="say">Four more critiques. First, &#x27;harness, not model&#x27; is half true: one model-generation step adds 11 to 19 points, about the same as the median harness spread. The model sets the ceiling; the harness decides how much you reach. Second, vendor CLIs ranking low is not a scandal: they are built for humans in the loop, while leaderboard harnesses are tuned to the benchmark. Third, cost is the missing axis: Codex spends about four times what Terminus 2 does for five more points. Fourth, governance and forgetting are blind spots. And a fair warning: all four are first versions with rough edges, such as mixed model versions in one table and single-family diagnostics, so check the primary source behind any number you cite.</p>
+  </div>
+</article>
+<article class="card" id="s25" data-n="25">
+  <div class="thumb"><img src="thumbs/slide-25.jpg" alt="Slide 25" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 25</span><span class="time">15:50 → 16:32</span><span class="dur">0:43</span></div>
+    <div class="label">On screen</div><p class="show">The harness report card: five columns of checkboxes.</p>
+    <div class="label">Do</div><ul class="do"><li>Sweep the five column headers left to right: Identity, Budget, Outcome, Process, Provenance.</li></ul>
+    <div class="label">Say</div><p class="say">If I could add one convention to the field, it would be this report card. Every agent result should say which model and harness, with versions and reasoning effort. The budget: step limits, retries, tokens and dollars. The outcome with a confidence interval, cost per success, and regressions. A few process signals: verification, recovery, governance events. And provenance: who ran it, which benchmark version, and whether the traces are published. The identity, budget and provenance fields would explain many of the ranking flips I just showed you.</p>
+  </div>
+</article>
+<article class="card" id="s26" data-n="26">
+  <div class="thumb"><img src="thumbs/slide-26.jpg" alt="Slide 26" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 26</span><span class="time">16:32 → 17:08</span><span class="dur">0:36</span></div>
+    <div class="label">On screen</div><p class="show">Eight-item practitioner checklist in two boxes.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at items 1 to 4 in the left box, then 5 to 8 in the right box.</li></ul>
+    <div class="label">Say</div><p class="say">If I were building an agent next week: start minimal and add pieces only when a trace shows you need them. Match the harness to the oracle. Manage context deliberately and gate irreversible actions. Measure reliability, not just capability, and put cost per success next to accuracy. Feed production traces back into your specs. And if the agent improves itself, gate every change and never grade with the judge that guided it.</p>
+  </div>
+</article><h2 class="section">Close</h2>
+<article class="card" id="s27" data-n="27">
+  <div class="thumb"><img src="thumbs/slide-27.jpg" alt="Slide 27" loading="lazy"></div>
+  <div class="body">
+    <div class="meta"><span class="num">Slide 27</span><span class="time">17:08 → 17:46</span><span class="dur">0:37</span></div>
+    <div class="label">On screen</div><p class="show">Dark closing slide with the main message, references and the GitHub link.</p>
+    <div class="label">Do</div><ul class="do"><li>Point at the GitHub link on &quot;all on my GitHub&quot;.</li><li>If you are doing the optional repo tour, leave out &quot;Thank you&quot; here and switch to the browser. Otherwise say &quot;Thank you&quot; and stop recording after two seconds.</li></ul>
+    <div class="label">Say</div><p class="say">To wrap up: all four surveys agree that an agent is a system, and its behaviour comes from the model, the harness, the runtime and the evaluation together. My takeaway is that strong models are becoming a commodity, and the harness is where agents now differ. It deserves the rigour we gave to models: controlled comparisons, honest cost accounting, and full configurations. The data, code, article and slides are all on my GitHub. Thank you.</p>
+  </div>
+</article>
+<h2 class="section">Optional: repo tour (after slide 27)</h2>
+<article class="card tour" id="tour">
+  <div class="thumb tourbox"><span>Switch to the browser</span><a href="https://github.com/nitishsjsucs/agent-harness-engineering-survey">github.com/nitishsjsucs/agent-harness-engineering-survey</a></div>
+  <div class="body">
+    <div class="meta"><span class="num">Repo tour</span><span class="time">17:46 → 18:25</span><span class="dur">0:39</span></div>
+    <div class="label">On screen</div><p class="show">Browser, full screen, at github.com/nitishsjsucs/agent-harness-engineering-survey</p>
+    <div class="label">Do</div><ul class="do"><li>Start at the top of the README with its badges.</li><li>Scroll to the Deliverables table.</li><li>Scroll through the Key findings figures.</li><li>Click into the data/ folder and open data/README.md.</li><li>Return to the README and stop on Rubric checklist.</li></ul>
+    <div class="label">Say</div><p class="say">Before I finish, here is the GitHub repository. The README links the Medium article, the slide deck and this video. Every chart in the talk is generated from the data files in this folder by the scripts here, so any number can be checked against its source table. And the rubric checklist maps each requirement of the assignment to a file. Thank you for watching.</p>
+  </div>
+</article>
+  <footer>Generated by <code>tools/build_recording_guide.py</code> from <code>slides/speaker_notes.json</code> and <code>video/shot_list.json</code>. The words match the speaker notes inside the .pptx.</footer>
+</main>
+<script>
+const cards = [...document.querySelectorAll('.card')];
+let cur = -1;
+function go(i) {
+  if (!cards.length) return;
+  cur = Math.max(0, Math.min(cards.length - 1, i));
+  cards.forEach((c, k) => c.classList.toggle('current', k === cur));
+  cards[cur].scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+document.getElementById('next').onclick = () => go(cur + 1);
+document.getElementById('prev').onclick = () => go(cur - 1);
+const pb = document.getElementById('prompter');
+pb.onclick = () => {
+  const on = document.body.classList.toggle('prompter');
+  pb.setAttribute('aria-pressed', on);
+  if (cur >= 0) cards[cur].scrollIntoView({block: 'start'});
+};
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea')) return;
+  if (['ArrowRight', 'j', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (['ArrowLeft', 'k'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === 't') pb.click();
+});
+</script>
+</body>
+</html>
