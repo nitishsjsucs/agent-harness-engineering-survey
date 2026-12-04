@@ -18,6 +18,7 @@ import re
 from pathlib import Path
 
 from pptx import Presentation
+from pptx.dml.color import RGBColor
 from pptx.util import Pt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +26,9 @@ SRC = ROOT / "slides" / "presenter_notes.md"
 DECK = ROOT / "slides" / "harness_short_story.pptx"
 PLAIN = ROOT / "slides" / "speaker_notes.json"
 WPM, PAUSE = 135, 4
+# Explicit white: otherwise the notes inherit the deck theme's dark navy text colour,
+# which presenter view renders as blue on its dark background.
+NOTES_COLOR = RGBColor(0xFF, 0xFF, 0xFF)
 
 
 def parse() -> list[list[str]]:
@@ -66,11 +70,13 @@ def main() -> None:
         run = head.add_run()
         run.text = f"SLIDE {i} of {len(blocks)}  ·  {mmss(t)} → {mmss(t + secs)}  ·  about {round(secs)} s"
         run.font.bold, run.font.size = True, Pt(12)
+        run.font.color.rgb = NOTES_COLOR
         head.space_after = Pt(8)
         for line in lines:
             p = tf.add_paragraph()
             r = p.add_run()
             r.text = line
+            r.font.color.rgb = NOTES_COLOR
             if line.startswith("["):
                 r.font.bold, r.font.size = True, Pt(13)
                 p.space_after = Pt(2)
