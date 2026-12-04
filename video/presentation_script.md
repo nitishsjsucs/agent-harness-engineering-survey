@@ -1,6 +1,6 @@
 # Video script: The Harness Is Half the Agent
 
-Word-for-word narration taken from the speaker notes in `slides/harness_short_story.pptx` (27 slides, 2,155 words). At 135 words per minute plus a short pause per slide, the talk runs about **17.8 minutes**, which clears the 15-minute minimum.
+Word-for-word narration taken from the speaker notes in `slides/harness_short_story.pptx` (27 slides, 2,161 words). At 135 words per minute plus a short pause per slide, the talk runs about **17.8 minutes**, which clears the 15-minute minimum.
 
 | Slide | Starts at | Length | Section cue |
 |---|---|---|---|
@@ -26,11 +26,11 @@ Word-for-word narration taken from the speaker notes in `slides/harness_short_st
 | 20 | 12:10 | 38 s | `$ agentops --lifecycle` Zero evaluated links from operations back to requirements or design: the feedback loop is  |
 | 21 | 12:48 | 37 s | `$ evidence --real-world` Only 37 of 570 contributions carry evidence from real projects or production. |
 | 22 | 13:25 | 49 s | `$ eval --metrics` The metrics that matter, merged from all four surveys |
-| 23 | 14:14 | 37 s | `$ two-cents --leaderboards` Benchmark version and referee matter as much as the harness. One ranking is one measuremen |
-| 24 | 14:51 | 58 s | `$ two-cents --critique` Where I think the story is weaker than it sounds |
-| 25 | 15:49 | 43 s | `$ report-card --required` My proposal: no agent score without identity, budget, outcome with CI, process signals and |
-| 26 | 16:32 | 36 s | `$ checklist --practitioner` If you are building an agent next week |
-| 27 | 17:08 | 37 s | `$ exit 0` Strong models are becoming a commodity. |
+| 23 | 14:14 | 39 s | `$ two-cents --leaderboards` Benchmark version and referee matter as much as the harness. One ranking is one measuremen |
+| 24 | 14:53 | 59 s | `$ two-cents --critique` Where I think the story is weaker than it sounds |
+| 25 | 15:52 | 43 s | `$ report-card --required` My proposal: no agent score without identity, budget, outcome with CI, process signals and |
+| 26 | 16:35 | 36 s | `$ checklist --practitioner` If you are building an agent next week |
+| 27 | 17:11 | 37 s | `$ exit 0` Strong models are becoming a commodity. |
 
 ---
 
@@ -48,7 +48,7 @@ Here are the four surveys. The primary one, by Guo and colleagues from City Univ
 
 ## Slide 4 · 1:56  `$ wc -l literature`
 
-Why are these surveys appearing now? Look at the corpora two of them reviewed. In the terminal-agents survey, 112 of 186 works are from 2026, through August. In the software-engineering survey, 199 of 355 published papers are from 2026. Most of what we know about engineering agents is less than a year old, which is exactly when a good survey is most useful, and also when you should be careful about how settled any claim is.
+Why are these surveys appearing now? Look at the corpora two of them reviewed. In the terminal-agents survey, 112 of 186 works are from 2026, through August. In the software-engineering survey, 199 of the 355 papers are from 2026. Most of what we know about engineering agents is less than a year old, which is exactly when a good survey is most useful, and also when you should be careful about how settled any claim is.
 
 ## Slide 5 · 2:34  `$ git log --oneline agent-engineering`
 
@@ -124,20 +124,20 @@ Pulling the surveys together, this is the metric set I want on any agent result.
 
 ## Slide 23 · 14:14  `$ two-cents --leaderboards`
 
-Now my two cents. I checked the live leaderboards on November 19. On the left, Opus 4.6 under nine harnesses, from 58 to 76 percent. On the right, harness rankings flip. On the 2.0 board, Claude Code trails Terminus 2; in the maintainers' re-run on corrected tasks, Claude Code wins. GPT-5.5 wins in Codex on tbench.ai, but loses badly in Codex on Vals AI's independent run. One ranking is one measurement, not a fact.
+Now my two cents. I checked the live leaderboards on November 19. On the left, Opus 4.6 under nine harnesses, from 58 to 76 percent. On the right, harness rankings flip. On the 2.0 board, Claude Code trails Terminus 2; in the maintainers' re-run on corrected tasks, Claude Code wins. GPT-5.5 does better in Codex than in Terminus 2 on tbench.ai, but much worse in Codex on Vals AI's independent run. One ranking is one measurement, not a fact.
 
-## Slide 24 · 14:51  `$ two-cents --critique`
+## Slide 24 · 14:53  `$ two-cents --critique`
 
-Four more critiques. First, 'harness, not model' is half true: one model-generation step adds 11 to 19 points, about the same as the median harness spread. The model sets the ceiling; the harness decides how much you reach. Second, vendor CLIs ranking low is not a scandal: they are built for humans in the loop, while leaderboard harnesses are tuned to the benchmark. Third, cost is the missing axis: Codex spends about four times what Terminus 2 does for five more points. Fourth, governance and forgetting are blind spots. And a fair warning: all four are first versions with rough edges, such as mixed model versions in one table and single-family diagnostics, so check the primary source behind any number you cite.
+Four more critiques. First, "harness, not model" is half true: one model-generation step adds 11 to 19 points, about the same as the median harness spread. The model sets the ceiling; the harness decides how much you reach. Second, vendor CLIs ranking low is not a scandal: they are built for humans in the loop, while leaderboard harnesses are tuned to the benchmark. Third, cost is the missing axis: Codex spends about four times what Terminus 2 does for five more points. Fourth, governance and memory deletion are blind spots. And a fair warning: all four are first versions with rough edges, such as mixed model versions in one table and single-family diagnostics, so check the primary source behind any number you cite.
 
-## Slide 25 · 15:49  `$ report-card --required`
+## Slide 25 · 15:52  `$ report-card --required`
 
 If I could add one convention to the field, it would be this report card. Every agent result should say which model and harness, with versions and reasoning effort. The budget: step limits, retries, tokens and dollars. The outcome with a confidence interval, cost per success, and regressions. A few process signals: verification, recovery, governance events. And provenance: who ran it, which benchmark version, and whether the traces are published. The identity, budget and provenance fields would explain many of the ranking flips I just showed you.
 
-## Slide 26 · 16:32  `$ checklist --practitioner`
+## Slide 26 · 16:35  `$ checklist --practitioner`
 
 If I were building an agent next week: start minimal and add pieces only when a trace shows you need them. Match the harness to the oracle. Manage context deliberately and gate irreversible actions. Measure reliability, not just capability, and put cost per success next to accuracy. Feed production traces back into your specs. And if the agent improves itself, gate every change and never grade with the judge that guided it.
 
-## Slide 27 · 17:08  `$ exit 0`
+## Slide 27 · 17:11  `$ exit 0`
 
 To wrap up: all four surveys agree that an agent is a system, and its behaviour comes from the model, the harness, the runtime and the evaluation together. My takeaway is that strong models are becoming a commodity, and the harness is where agents now differ. It deserves the rigour we gave to models: controlled comparisons, honest cost accounting, and full configurations. The data, code, article and slides are all on my GitHub. Thank you.

@@ -3,7 +3,7 @@
 **YouTube:** <!--YOUTUBE-->link added after upload<!--/YOUTUBE-->
 **File in this repo:** `video/short_story_presentation.mp4` (added after recording)
 
-The talk walks through the 27 slides in [`../slides/harness_short_story.pptx`](../slides/harness_short_story.pptx). **Start with [`RECORDING_GUIDE.md`](RECORDING_GUIDE.md)**: for every slide it shows a thumbnail, what is on screen, where to point, and the words to say. After cloning, open `recording_guide.html` in a browser for a teleprompter view (arrow keys move between slides, T toggles large text). The word-for-word narration, with a start time for every slide, is in [`presentation_script.md`](presentation_script.md). The same text is in each slide's speaker notes.
+The talk walks through the 27 slides in [`../slides/harness_short_story.pptx`](../slides/harness_short_story.pptx). **Easiest way to record: present in Presenter View and read the speaker notes.** Each slide's notes start with its time window, then give the exact words, one line at a time, with bold `[POINT]` / `[CLICK]` cues where you should act. **Start with [`RECORDING_GUIDE.md`](RECORDING_GUIDE.md)**: for every slide it shows a thumbnail, what is on screen, where to point, and the words to say. After cloning, open `recording_guide.html` in a browser for a teleprompter view (arrow keys move between slides, T toggles large text). The word-for-word narration, with a start time for every slide, is in [`presentation_script.md`](presentation_script.md). The same text is in each slide's speaker notes.
 
 | | |
 |---|---|

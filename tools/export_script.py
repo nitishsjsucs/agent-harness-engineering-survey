@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Turn the deck's speaker notes into a timed narration script for the video.
+"""Turn the spoken words (slides/speaker_notes.json) into a timed narration script for the video.
 
 Usage: python tools/export_script.py   (writes video/presentation_script.md)
 Pace assumption: 135 words per minute, a relaxed presenting speed.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from pptx import Presentation
@@ -27,9 +28,10 @@ def slide_label(slide) -> tuple[str, str]:
 
 def main() -> None:
     prs = Presentation(DECK)
+    spoken = json.loads((ROOT / "slides" / "speaker_notes.json").read_text(encoding="utf-8"))
     rows, total_words, t = [], 0, 0.0
     for i, slide in enumerate(prs.slides, 1):
-        notes = slide.notes_slide.notes_text_frame.text.strip() if slide.has_notes_slide else ""
+        notes = spoken[i - 1]  # words only; the deck notes also hold bold stage directions
         words = len(notes.split())
         secs = words / WPM * 60 + 4  # +4 s for the slide change and a breath
         kicker, title = slide_label(slide)

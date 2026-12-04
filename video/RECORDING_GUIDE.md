@@ -1,6 +1,6 @@
 # Recording guide: The Harness Is Half the Agent
 
-What to show, what to do and what to say for each of the 27 slides. The talk runs about **17:46** at 135 words per minute, plus an optional 0:39 repo tour. For a nicer view with a teleprompter mode, open [`recording_guide.html`](recording_guide.html) in a browser after cloning the repo.
+What to show, what to do and what to say for each of the 27 slides. The talk runs about **17:48** at 135 words per minute, plus an optional 0:39 repo tour. For a nicer view with a teleprompter mode, open [`recording_guide.html`](recording_guide.html) in a browser after cloning the repo.
 
 ## Before you hit record
 
@@ -44,12 +44,12 @@ What to show, what to do and what to say for each of the 27 slides. The talk run
 | 20 | 12:10 | 0:38 | Five lifecycle stages with paper counts and a red dashed arrow looping back. |
 | 21 | 12:48 | 0:37 | Horizontal bars: contributions per stage; orange slivers = real-world evidence. |
 | 22 | 13:26 | 0:49 | Table: the metrics that matter, with the survey each one comes from. |
-| 23 | 14:15 | 0:37 | Left: Opus 4.6 under nine harnesses. Right: vendor harness (orange) vs Terminus 2 (grey) in four settings. |
-| 24 | 14:52 | 0:58 | Four critique cards in a 2 x 2 grid. |
-| 25 | 15:50 | 0:43 | The harness report card: five columns of checkboxes. |
-| 26 | 16:32 | 0:36 | Eight-item practitioner checklist in two boxes. |
-| 27 | 17:08 | 0:37 | Dark closing slide with the main message, references and the GitHub link. |
-| tour | 17:46 | 0:39 | Browser, full screen, at github.com/nitishsjsucs/agent-harness-engineering-survey |
+| 23 | 14:15 | 0:39 | Left: Opus 4.6 under nine harnesses. Right: vendor harness (orange) vs Terminus 2 (grey) in four settings. |
+| 24 | 14:54 | 0:59 | Four critique cards in a 2 x 2 grid. |
+| 25 | 15:52 | 0:43 | The harness report card: five columns of checkboxes. |
+| 26 | 16:35 | 0:36 | Eight-item practitioner checklist in two boxes. |
+| 27 | 17:11 | 0:37 | Dark closing slide with the main message, references and the GitHub link. |
+| tour | 17:48 | 0:39 | Browser, full screen, at github.com/nitishsjsucs/agent-harness-engineering-survey |
 
 ---
 
@@ -113,7 +113,7 @@ What to show, what to do and what to say for each of the 27 slides. The talk run
 
 **Say:**
 
-> Why are these surveys appearing now? Look at the corpora two of them reviewed. In the terminal-agents survey, 112 of 186 works are from 2026, through August. In the software-engineering survey, 199 of 355 published papers are from 2026. Most of what we know about engineering agents is less than a year old, which is exactly when a good survey is most useful, and also when you should be careful about how settled any claim is.
+> Why are these surveys appearing now? Look at the corpora two of them reviewed. In the terminal-agents survey, 112 of 186 works are from 2026, through August. In the software-engineering survey, 199 of the 355 papers are from 2026. Most of what we know about engineering agents is less than a year old, which is exactly when a good survey is most useful, and also when you should be careful about how settled any claim is.
 
 ## Slide 5 · 2:34–3:17 · Taxonomy
 
@@ -392,7 +392,7 @@ What to show, what to do and what to say for each of the 27 slides. The talk run
 
 > Pulling the surveys together, this is the metric set I want on any agent result. Success with a confidence interval. Pass at k next to pass hat k, because users care whether it succeeds every time. Cost per successful task, and where the budget goes. Process signals: does it verify, does it recover, how often does it run risky commands. Regressions on solved tasks. And policy-compliant completion: success only counts if it also followed the rules. The harness survey even proposes a value-aware objective that combines success with cost, latency, risk and reliability, though it never computes it for any system.
 
-## Slide 23 · 14:15–14:52 · My two cents
+## Slide 23 · 14:15–14:54 · My two cents
 
 <img src="thumbs/slide-23.jpg" alt="Slide 23" width="480">
 
@@ -406,9 +406,9 @@ What to show, what to do and what to say for each of the 27 slides. The talk run
 
 **Say:**
 
-> Now my two cents. I checked the live leaderboards on November 19. On the left, Opus 4.6 under nine harnesses, from 58 to 76 percent. On the right, harness rankings flip. On the 2.0 board, Claude Code trails Terminus 2; in the maintainers' re-run on corrected tasks, Claude Code wins. GPT-5.5 wins in Codex on tbench.ai, but loses badly in Codex on Vals AI's independent run. One ranking is one measurement, not a fact.
+> Now my two cents. I checked the live leaderboards on November 19. On the left, Opus 4.6 under nine harnesses, from 58 to 76 percent. On the right, harness rankings flip. On the 2.0 board, Claude Code trails Terminus 2; in the maintainers' re-run on corrected tasks, Claude Code wins. GPT-5.5 does better in Codex than in Terminus 2 on tbench.ai, but much worse in Codex on Vals AI's independent run. One ranking is one measurement, not a fact.
 
-## Slide 24 · 14:52–15:50 · My two cents
+## Slide 24 · 14:54–15:52 · My two cents
 
 <img src="thumbs/slide-24.jpg" alt="Slide 24" width="480">
 
@@ -421,9 +421,9 @@ What to show, what to do and what to say for each of the 27 slides. The talk run
 
 **Say:**
 
-> Four more critiques. First, 'harness, not model' is half true: one model-generation step adds 11 to 19 points, about the same as the median harness spread. The model sets the ceiling; the harness decides how much you reach. Second, vendor CLIs ranking low is not a scandal: they are built for humans in the loop, while leaderboard harnesses are tuned to the benchmark. Third, cost is the missing axis: Codex spends about four times what Terminus 2 does for five more points. Fourth, governance and forgetting are blind spots. And a fair warning: all four are first versions with rough edges, such as mixed model versions in one table and single-family diagnostics, so check the primary source behind any number you cite.
+> Four more critiques. First, "harness, not model" is half true: one model-generation step adds 11 to 19 points, about the same as the median harness spread. The model sets the ceiling; the harness decides how much you reach. Second, vendor CLIs ranking low is not a scandal: they are built for humans in the loop, while leaderboard harnesses are tuned to the benchmark. Third, cost is the missing axis: Codex spends about four times what Terminus 2 does for five more points. Fourth, governance and memory deletion are blind spots. And a fair warning: all four are first versions with rough edges, such as mixed model versions in one table and single-family diagnostics, so check the primary source behind any number you cite.
 
-## Slide 25 · 15:50–16:32 · My two cents
+## Slide 25 · 15:52–16:35 · My two cents
 
 <img src="thumbs/slide-25.jpg" alt="Slide 25" width="480">
 
@@ -437,7 +437,7 @@ What to show, what to do and what to say for each of the 27 slides. The talk run
 
 > If I could add one convention to the field, it would be this report card. Every agent result should say which model and harness, with versions and reasoning effort. The budget: step limits, retries, tokens and dollars. The outcome with a confidence interval, cost per success, and regressions. A few process signals: verification, recovery, governance events. And provenance: who ran it, which benchmark version, and whether the traces are published. The identity, budget and provenance fields would explain many of the ranking flips I just showed you.
 
-## Slide 26 · 16:32–17:08 · My two cents
+## Slide 26 · 16:35–17:11 · My two cents
 
 <img src="thumbs/slide-26.jpg" alt="Slide 26" width="480">
 
@@ -451,7 +451,7 @@ What to show, what to do and what to say for each of the 27 slides. The talk run
 
 > If I were building an agent next week: start minimal and add pieces only when a trace shows you need them. Match the harness to the oracle. Manage context deliberately and gate irreversible actions. Measure reliability, not just capability, and put cost per success next to accuracy. Feed production traces back into your specs. And if the agent improves itself, gate every change and never grade with the judge that guided it.
 
-## Slide 27 · 17:08–17:46 · Close
+## Slide 27 · 17:11–17:48 · Close
 
 <img src="thumbs/slide-27.jpg" alt="Slide 27" width="480">
 
@@ -466,7 +466,7 @@ What to show, what to do and what to say for each of the 27 slides. The talk run
 
 > To wrap up: all four surveys agree that an agent is a system, and its behaviour comes from the model, the harness, the runtime and the evaluation together. My takeaway is that strong models are becoming a commodity, and the harness is where agents now differ. It deserves the rigour we gave to models: controlled comparisons, honest cost accounting, and full configurations. The data, code, article and slides are all on my GitHub. Thank you.
 
-## Optional repo tour · 17:46–18:25
+## Optional repo tour · 17:48–18:27
 
 **On screen:** Browser, full screen, at github.com/nitishsjsucs/agent-harness-engineering-survey
 

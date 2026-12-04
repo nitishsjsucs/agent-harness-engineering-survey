@@ -46,7 +46,7 @@
 | | Deliverable | Where |
 |:-:|---|---|
 | 📝 | **Medium article** (written from scratch, ~4,300 words, 20 figures) | [Medium][medium] · source: [`article/medium_article.md`](article/medium_article.md) |
-| 📊 | **Slide deck** (27 slides, full speaker notes) | [SlideShare][slideshare] · [`slides/harness_short_story.pptx`](slides/harness_short_story.pptx) · [`slides/harness_short_story.pdf`](slides/harness_short_story.pdf) |
+| 📊 | **Slide deck** (27 slides; speaker notes hold every word to say plus bold on-screen cues) | [SlideShare][slideshare] · [`slides/harness_short_story.pptx`](slides/harness_short_story.pptx) · [`slides/harness_short_story.pdf`](slides/harness_short_story.pdf) |
 | 🎥 | **Video presentation** (~17 min) | [YouTube][youtube] · recording guide and file: [`video/`](video/) |
 | 🗣️ | **Word-for-word talk script** with timings | [`video/presentation_script.md`](video/presentation_script.md) |
 | 🎬 | **Recording guide**: what to show, do and say on every slide | [`video/RECORDING_GUIDE.md`](video/RECORDING_GUIDE.md) · teleprompter page: `video/recording_guide.html` |
@@ -195,7 +195,8 @@ agent-harness-engineering-survey/
 │   ├── harness_short_story.pptx  ← 27-slide deck with speaker notes
 │   ├── harness_short_story.pdf   ← SlideShare upload
 │   ├── build_deck.js             ← generates the deck (pptxgenjs)
-│   └── speaker_notes.json        ← narration, one entry per slide
+│   ├── presenter_notes.md        ← what to say and do on each slide (source of the deck's notes)
+│   └── speaker_notes.json        ← spoken words only, generated from presenter_notes.md
 ├── video/
 │   ├── README.md                 ← how to record, compress and upload the talk
 │   ├── presentation_script.md    ← word-for-word, timed script (~17 min)
@@ -233,6 +234,7 @@ Rebuild the deck and the talk script (Node 18+):
 ```bash
 cd slides && npm install && cd ..
 NODE_PATH=slides/node_modules node slides/build_deck.js   # writes slides/harness_short_story.pptx
+python tools/write_presenter_notes.py                      # puts the full presenter notes into the deck
 python tools/export_script.py                              # writes video/presentation_script.md
 ```
 
